@@ -106,7 +106,3 @@ L'outil d'évaluation automatisé **Accessibility Scanner** d'Android se concent
 #### Options Audio et Vocalisation (WCAG 1.2, 1.4.2 & 4.1.3)
 1. **Contrôle et Absence de Sons Parasites (WCAG 1.4.2) :** L'application ne joue aucun flux audio ni musique de fond automatique. Il n'y a donc aucun risque de masquer ou d'interférer avec le flux vocal de TalkBack / VoiceOver.
 2. **Annonces Audio en Temps Réel (`liveRegion` - WCAG 4.1.3) :** Pour les événements clés du quiz (comme l'affichage du résultat "Bonne réponse !" / "Mauvaise réponse !"), le modificateur `liveRegion = LiveRegionMode.Assertive` a été configuré pour déclencher immédiatement une annonce vocale prioritaire par le lecteur d'écran dès la validation d'une question.
-
----
-
-*Rapport mis à jour le 30 novembre 2026 suite à la campagne d'amélioration d'accessibilité du projet PokéQuiz.*
