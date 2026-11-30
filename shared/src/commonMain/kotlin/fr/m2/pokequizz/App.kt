@@ -8,11 +8,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
@@ -92,16 +96,27 @@ fun App() {
             }
         }
 
+        val backLabel = stringResource(Res.string.back)
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text(stringResource(current.title)) },
+                    title = {
+                        Text(
+                            text = stringResource(current.title),
+                            modifier = Modifier.semantics { heading() },
+                        )
+                    },
                     navigationIcon = {
                         if (backStack.size > 1) {
-                            Text(
-                                text = "←",
-                                modifier = Modifier.size(20.dp).clickable { goBack() },
-                            )
+                            IconButton(
+                                onClick = goBack,
+                                modifier = Modifier.semantics { contentDescription = backLabel },
+                            ) {
+                                Text(
+                                    text = "←",
+                                    style = MaterialTheme.typography.titleLarge,
+                                )
+                            }
                         }
                     },
                 )

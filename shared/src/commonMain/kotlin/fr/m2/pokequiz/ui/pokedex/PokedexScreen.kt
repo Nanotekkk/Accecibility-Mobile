@@ -26,11 +26,8 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import fr.m2.pokequiz.resources.Res
 import fr.m2.pokequiz.resources.pokedex_count
 import fr.m2.pokequiz.resources.pokemon_number
@@ -81,7 +78,7 @@ fun PokedexScreen(
         item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
             Text(
                 text = pluralStringResource(Res.plurals.pokedex_count, items.size, items.size),
-                style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp),
+                style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
@@ -114,18 +111,20 @@ private fun PagingFooter(isLoading: Boolean, error: UiError?, onRetry: () -> Uni
 
 @Composable
 private fun PokemonCard(pokemon: PokemonSummary, onClick: () -> Unit) {
+    val numberStr = stringResource(Res.string.pokemon_number, pokemon.id)
     ElevatedCard(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = "carte" },
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Column(Modifier.padding(12.dp)) {
             PokemonImage(
                 url = pokemon.imageUrl,
                 grayscale = false,
+                contentDescription = pokemon.name,
                 modifier = Modifier.fillMaxWidth().aspectRatio(1f),
             )
             Text(
-                text = stringResource(Res.string.pokemon_number, pokemon.id),
+                text = numberStr,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

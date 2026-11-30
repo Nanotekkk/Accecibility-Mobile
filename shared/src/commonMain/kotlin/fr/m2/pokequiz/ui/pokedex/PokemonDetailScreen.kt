@@ -1,6 +1,5 @@
 package fr.m2.pokequiz.ui.pokedex
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -48,6 +47,7 @@ fun PokemonDetailScreen(
         PokemonImage(
             url = pokemon.imageUrl,
             grayscale = false,
+            contentDescription = pokemon.nameFr,
             modifier = Modifier.widthIn(max = 320.dp).fillMaxWidth().aspectRatio(1f),
         )
         Text(
@@ -70,10 +70,9 @@ fun PokemonDetailScreen(
             pokemon.types.forEach { type -> TypeChip(type) }
         }
         Spacer(Modifier.height(8.dp))
-        Text(
-            text = stringResource(Res.string.back),
-            modifier = Modifier.clickable(onClick = onBack).padding(4.dp),
-        )
+        OutlinedButton(onClick = onBack) {
+            Text(stringResource(Res.string.back))
+        }
     }
 }
 

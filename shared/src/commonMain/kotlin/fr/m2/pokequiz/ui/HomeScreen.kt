@@ -40,6 +40,9 @@ import fr.m2.pokequiz.resources.home_silhouette
 import fr.m2.pokequiz.resources.home_subtitle
 import org.jetbrains.compose.resources.stringResource
 
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.material3.TextButton
+
 @Composable
 fun HomeScreen(
     onPokedex: () -> Unit,
@@ -60,6 +63,7 @@ fun HomeScreen(
             text = stringResource(Res.string.app_name),
             style = MaterialTheme.typography.displayMedium,
             color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.semantics { heading() },
         )
         Text(
             text = stringResource(Res.string.home_subtitle),
@@ -83,26 +87,34 @@ fun HomeScreen(
         Row(
             modifier = Modifier
                 .widthIn(min = 240.dp)
+                .defaultMinSize(minHeight = 48.dp)
+                .toggleable(
+                    value = silhouette,
+                    onValueChange = onSilhouetteChange,
+                    role = Role.Switch,
+                )
+                .padding(horizontal = 8.dp)
                 .testTag("home_silhouette"),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 0.dp) {
-                Switch(
-                    checked = silhouette,
-                    onCheckedChange = onSilhouetteChange,
-                    modifier = Modifier.requiredSize(width = 26.dp, height = 16.dp),
-                )
-            }
+            Switch(
+                checked = silhouette,
+                onCheckedChange = null,
+            )
             Text(stringResource(Res.string.home_silhouette))
         }
         FilledTonalButton(onClick = onPokedex, modifier = Modifier.widthIn(min = 240.dp)) {
             Text(stringResource(Res.string.home_pokedex))
         }
-        Text(
-            text = stringResource(Res.string.home_leaderboard),
-            style = MaterialTheme.typography.labelSmall,
-            modifier = Modifier.clickable(onClick = onLeaderboard).padding(2.dp),
-        )
+        TextButton(
+            onClick = onLeaderboard,
+            modifier = Modifier.widthIn(min = 240.dp),
+        ) {
+            Text(
+                text = stringResource(Res.string.home_leaderboard),
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
     }
 }

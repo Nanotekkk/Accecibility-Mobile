@@ -163,15 +163,18 @@ private fun HeaderRow() {
 @Composable
 private fun ScoreRow(row: LeaderboardRow) {
     val score = row.score
-    val container = if (row.highlighted) {
-        MaterialTheme.colorScheme.primaryContainer
+    val (container, contentColor) = if (row.highlighted) {
+        MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer
     } else {
-        MaterialTheme.colorScheme.surfaceContainer
+        MaterialTheme.colorScheme.surfaceContainer to MaterialTheme.colorScheme.onSurface
     }
     Surface(
         color = container,
+        contentColor = contentColor,
         shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics(mergeDescendants = true) {},
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),

@@ -40,6 +40,7 @@ fun PokemonImage(
     grayscale: Boolean,
     modifier: Modifier = Modifier,
     silhouette: Boolean = false,
+    contentDescription: String? = null,
 ) {
     val saturation by animateFloatAsState(
         targetValue = pokemonImageSaturation(grayscale),
@@ -47,8 +48,14 @@ fun PokemonImage(
         label = "saturation",
     )
     var loading by remember(url) { mutableStateOf(true) }
+    val defaultDesc = if (silhouette || grayscale) {
+        stringResource(Res.string.mystery_pokemon)
+    } else {
+        stringResource(Res.string.pokemon_artwork)
+    }
+    val description = contentDescription ?: defaultDesc
 
-    Box(modifier.clickable {}) {
+    Box(modifier) {
         if (loading) {
             Box(
                 Modifier
@@ -59,9 +66,7 @@ fun PokemonImage(
         }
         AsyncImage(
             model = url,
-            contentDescription = if (grayscale) url else stringResource(
-                Res.string.pokemon_artwork,
-            ),
+            contentDescription = description,
             colorFilter = when {
                 silhouette -> ColorFilter.tint(MaterialTheme.colorScheme.onSurface, BlendMode.SrcIn)
                 saturation < 1f -> ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(saturation) })

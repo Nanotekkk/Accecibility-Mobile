@@ -37,7 +37,7 @@ private val LightColors = lightColorScheme(
     surface = Color(0xFFFFFBFF),
     onSurface = Color(0xFF201A1B),
     surfaceVariant = Color(0xFFF3DDDF),
-    onSurfaceVariant = Color(0xFFC9B8BA),
+    onSurfaceVariant = Color(0xFF534345),
     outline = Color(0xFF827477),
     error = Color(0xFFBA1A1A),
     onError = Color.White,
@@ -71,8 +71,12 @@ internal fun pokeQuizColorScheme(darkTheme: Boolean): ColorScheme =
     if (darkTheme) DarkColors else LightColors
 
 object QuizColors {
-    val Correct = Color(0xFF8BD48F)
+    val Correct = Color(0xFF2E7D32)
     val Wrong = Color(0xFFC62828)
+    val CorrectContainer = Color(0xFFD0F8CE)
+    val OnCorrectContainer = Color(0xFF092108)
+    val WrongContainer = Color(0xFFFFDAD6)
+    val OnWrongContainer = Color(0xFF410002)
 }
 
 fun typeColor(type: String): Color = when (type) {
@@ -98,7 +102,7 @@ fun typeColor(type: String): Color = when (type) {
 }
 
 fun onTypeColor(type: String): Color =
-    if (typeColor(type).luminance() > 0.9f) Color.Black else Color.White
+    if (typeColor(type).luminance() > 0.35f) Color.Black else Color.White
 
 @Composable
 private fun pokeQuizTypography(): Typography {

@@ -6,7 +6,7 @@
     <string name="home_pokedex">Pokédex</string>
     <string name="home_leaderboard">Classement</string>
     <string name="home_silhouette">Mode expert : silhouette</string>
-    <string name="back">&lt;</string>
+    <string name="back">Retour</string>
     <string name="loading">Chargement…</string>
     <string name="retry">Réessayer</string>
     <string name="home_question_count">%1$d questions</string>
@@ -34,8 +34,8 @@
     <string name="leaderboard_title">Classement</string>
     <string name="pokemon_number">N° %1$d</string>
     <string name="detail_types">Types</string>
-    <string name="mystery_pokemon">image</string>
-    <string name="pokemon_artwork">img_artwork_png</string>
+    <string name="mystery_pokemon">Pokémon mystère</string>
+    <string name="pokemon_artwork">Illustration du Pokémon</string>
     <string name="question_progress">Question %1$d / %2$d</string>
     <string name="question_prompt">Quel est ce Pokémon ?</string>
     <string name="answer_label">Nom français</string>
