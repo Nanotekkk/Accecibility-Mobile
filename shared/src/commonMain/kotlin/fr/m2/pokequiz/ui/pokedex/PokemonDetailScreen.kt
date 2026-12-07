@@ -2,6 +2,8 @@ package fr.m2.pokequiz.ui.pokedex
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -33,6 +35,7 @@ import fr.m2.pokequiz.ui.theme.typeColor
 import fr.m2.pokequizz.domain.Pokemon
 import org.jetbrains.compose.resources.stringResource
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PokemonDetailScreen(
     pokemon: Pokemon,
@@ -66,7 +69,10 @@ fun PokemonDetailScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(stringResource(Res.string.detail_types), style = MaterialTheme.typography.titleSmall)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             pokemon.types.forEach { type -> TypeChip(type) }
         }
         Spacer(Modifier.height(8.dp))

@@ -106,3 +106,44 @@ L'outil d'évaluation automatisé **Accessibility Scanner** d'Android se concent
 #### Options Audio et Vocalisation (WCAG 1.2, 1.4.2 & 4.1.3)
 1. **Contrôle et Absence de Sons Parasites (WCAG 1.4.2) :** L'application ne joue aucun flux audio ni musique de fond automatique. Il n'y a donc aucun risque de masquer ou d'interférer avec le flux vocal de TalkBack / VoiceOver.
 2. **Annonces Audio en Temps Réel (`liveRegion` - WCAG 4.1.3) :** Pour les événements clés du quiz (comme l'affichage du résultat "Bonne réponse !" / "Mauvaise réponse !"), le modificateur `liveRegion = LiveRegionMode.Assertive` a été configuré pour déclencher immédiatement une annonce vocale prioritaire par le lecteur d'écran dès la validation d'une question.
+
+---
+
+## Vérification complémentaire (30/11/2026)
+
+### Demande vérifiée
+- Taille de police au maximum
+- Comportement du scroll
+- Libellés/titres
+- Dark mode
+- Résultats d'audit automatisé
+
+### Résultats
+1. **Police au max / robustesse UI**
+   - ✅ Les principaux écrans sont déjà scrollables (`verticalScroll` ou `Lazy*`).
+   - ✅ Correctif appliqué : les puces de nombre de questions de l'accueil passent en `FlowRow` pour éviter le dépassement horizontal à forte échelle de police.
+   - ✅ Correctif appliqué : les types Pokémon en détail passent en `FlowRow` pour éviter la coupure sur petits écrans + police élevée.
+
+2. **Scroll**
+   - ✅ `HomeScreen`, `QuestionContent`, `RevealContent`, `EnterPseudoContent`, `PokemonDetailScreen` : scroll vertical actif.
+   - ✅ `PokedexScreen` et `LeaderboardScreen` : listes/grilles lazy scrollables.
+
+3. **Titres / libellés accessibles**
+   - ✅ Titres principaux balisés en heading sémantique (`semantics { heading() }`).
+   - ✅ Libellés textuels explicites dans les resources (`back`, `mystery_pokemon`, `pokemon_artwork`, etc.).
+
+4. **Dark mode**
+   - ✅ Pris en charge via `isSystemInDarkTheme()` dans `PokeQuizTheme` avec palettes claire/sombre dédiées.
+
+5. **Scanner / audit automatisé**
+   - ✅ `:androidApp:lintDebug` exécuté avec succès (0 erreur, 19 warnings).
+   - ✅ Aucun warning lié à l'accessibilité UI détecté par lint dans cette exécution.
+   - ℹ️ Les 19 warnings restants concernent principalement des versions de dépendances/plugins et des ressources launcher, pas l'accessibilité d'interface.
+
+### Commandes de vérification exécutées
+- `gradlew.bat :androidApp:compileDebugKotlin --no-daemon`
+- `gradlew.bat :androidApp:lintDebug --no-daemon`
+
+### Fichiers modifiés pour la robustesse accessibilité (font scale élevé)
+- `shared/src/commonMain/kotlin/fr/m2/pokequiz/ui/HomeScreen.kt`
+- `shared/src/commonMain/kotlin/fr/m2/pokequiz/ui/pokedex/PokemonDetailScreen.kt`

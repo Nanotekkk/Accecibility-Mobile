@@ -19,6 +19,9 @@ import fr.m2.pokequiz.resources.error_loading
 import fr.m2.pokequiz.resources.retry
 import org.jetbrains.compose.resources.stringResource
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+
 @Composable
 fun CenteredLoader(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -33,7 +36,7 @@ fun ErrorContent(
     message: String = stringResource(Res.string.error_loading),
 ) {
     Column(
-        modifier = modifier.fillMaxSize().padding(24.dp),
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
