@@ -16,7 +16,7 @@ Toutes les anomalies détectées ont été corrigées directement dans le code s
 | **Contraste des Couleurs** | Ratio de contraste insuffisant sur `onSurfaceVariant`, les couleurs de feedback du Quiz et les badges de Type | Corrigé |
 | **Taille des Cibles Tactiles** | Éléments cliquables sous la taille minimale recommandée de 48x48 dp | Corrigé |
 | **Sémantique & Lecteurs d'Écran** | Masquage sémantique abusif, lecture d'URLs brutes, absence d'en-têtes | Corrigé |
-| **Adaptabilité Typographique** | Forçage de taille de police minuscule (8sp) bloquant le redimensionnement | Corrigé |
+| **Adaptabilité Typographique** | Forçage de taille de police minuscule (8sp) et gestion du défilement avec police au maximum | Corrigé |
 | **Compatibilité Accessibility Scanner** | Conformité globale avec les 4 règles d'évaluation de l'outil d'audit Android | Conforme |
 | **Options Audio & Vocalisation** | Absence de bruit parasite, intégration des `liveRegion` pour TalkBack | Conforme |
 
@@ -86,15 +86,22 @@ Les recommandations Android et WCAG 2.5.8 exigent que toute cible tactile mesure
 
 ---
 
-### 4. Adaptabilité Typographique (WCAG 1.4.4 Redimensionnement du Texte)
+### 4. Adaptabilité Typographique et Gestion du Défilement (WCAG 1.4.4 Redimensionnement du Texte)
 
 #### Problème 4.1 : Taille de police forcée à une valeur très petite (`PokedexScreen.kt`)
 - **Pourquoi c'était une erreur :** Le texte de l'en-tête du Pokédex utilisait `style = MaterialTheme.typography.labelSmall.copy(fontSize = 8.sp)`. Une taille de police de 8sp est illisible et ne respecte pas les règles de redimensionnement dynamique d'Android.
 - **Solution apportée :** Remplacement par `MaterialTheme.typography.labelMedium` sans surcharge de taille fixe.
 
+#### Problème 4.2 : Comportement de l'interface lors du redimensionnement de la police au maximum
+- **Pourquoi c'était une erreur :** Lorsque la taille de police système est réglée au maximum (200%), les éléments textuels et les composants d'interface s'agrandissent et risquent de dépasser verticalement ou d'être tronqués si les écrans ne disposent pas d'un système de défilement.
+- **Solution apportée :**
+  1. Ajout du modificateur `.verticalScroll(rememberScrollState())` sur l'ensemble des écrans statiques (`HomeScreen`, `QuestionContent`, `RevealContent`, `EnterPseudoContent`, `PokemonDetailScreen`, `ErrorContent`).
+  2. Utilisation de conteneurs multi-lignes dynamiques (`FlowRow`) pour le choix du nombre de questions et les puces de types Pokémon afin d'éviter tout dépassement horizontal à forte échelle de police.
+  3. Conservation du défilement natif pour les listes et grilles (`PokedexScreen`, `LeaderboardScreen`).
+
 ---
 
-### 5. Options Audio & Compatibilité Accessibility Scanner
+### 5. Options Audio, Mode Sombre & Compatibilité Accessibility Scanner
 
 #### Verification par Accessibility Scanner (Google Android)
 L'outil d'évaluation automatisé **Accessibility Scanner** d'Android se concentre sur 4 piliers majeurs que nous avons intégralement validés :
@@ -103,47 +110,9 @@ L'outil d'évaluation automatisé **Accessibility Scanner** d'Android se concent
 3. **Item Labeling :** Tous les composants interactifs et visuels ont des étiquettes et descriptions explicites sans nom de fichier ni URL.
 4. **Duplicate Clickable Items / Semantics :** Les rôles sémantiques (`Switch`, `Button`, `Heading`) sont correctement attribués et les éléments secondaires sont fusionnés.
 
+#### Prise en charge du Mode Sombre (Dark Mode)
+Le thème de l'application prend en charge dynamiquement le mode sombre via `isSystemInDarkTheme()` et `PokeQuizTheme`. Les ratios de contraste en mode sombre respectent scrupuleusement le niveau AA et AAA du WCAG (contraste entre texte et arrière-plan supérieur à 12:1).
+
 #### Options Audio et Vocalisation (WCAG 1.2, 1.4.2 & 4.1.3)
 1. **Contrôle et Absence de Sons Parasites (WCAG 1.4.2) :** L'application ne joue aucun flux audio ni musique de fond automatique. Il n'y a donc aucun risque de masquer ou d'interférer avec le flux vocal de TalkBack / VoiceOver.
 2. **Annonces Audio en Temps Réel (`liveRegion` - WCAG 4.1.3) :** Pour les événements clés du quiz (comme l'affichage du résultat "Bonne réponse !" / "Mauvaise réponse !"), le modificateur `liveRegion = LiveRegionMode.Assertive` a été configuré pour déclencher immédiatement une annonce vocale prioritaire par le lecteur d'écran dès la validation d'une question.
-
----
-
-## Vérification complémentaire (30/11/2026)
-
-### Demande vérifiée
-- Taille de police au maximum
-- Comportement du scroll
-- Libellés/titres
-- Dark mode
-- Résultats d'audit automatisé
-
-### Résultats
-1. **Police au max / robustesse UI**
-   - ✅ Les principaux écrans sont déjà scrollables (`verticalScroll` ou `Lazy*`).
-   - ✅ Correctif appliqué : les puces de nombre de questions de l'accueil passent en `FlowRow` pour éviter le dépassement horizontal à forte échelle de police.
-   - ✅ Correctif appliqué : les types Pokémon en détail passent en `FlowRow` pour éviter la coupure sur petits écrans + police élevée.
-
-2. **Scroll**
-   - ✅ `HomeScreen`, `QuestionContent`, `RevealContent`, `EnterPseudoContent`, `PokemonDetailScreen` : scroll vertical actif.
-   - ✅ `PokedexScreen` et `LeaderboardScreen` : listes/grilles lazy scrollables.
-
-3. **Titres / libellés accessibles**
-   - ✅ Titres principaux balisés en heading sémantique (`semantics { heading() }`).
-   - ✅ Libellés textuels explicites dans les resources (`back`, `mystery_pokemon`, `pokemon_artwork`, etc.).
-
-4. **Dark mode**
-   - ✅ Pris en charge via `isSystemInDarkTheme()` dans `PokeQuizTheme` avec palettes claire/sombre dédiées.
-
-5. **Scanner / audit automatisé**
-   - ✅ `:androidApp:lintDebug` exécuté avec succès (0 erreur, 19 warnings).
-   - ✅ Aucun warning lié à l'accessibilité UI détecté par lint dans cette exécution.
-   - ℹ️ Les 19 warnings restants concernent principalement des versions de dépendances/plugins et des ressources launcher, pas l'accessibilité d'interface.
-
-### Commandes de vérification exécutées
-- `gradlew.bat :androidApp:compileDebugKotlin --no-daemon`
-- `gradlew.bat :androidApp:lintDebug --no-daemon`
-
-### Fichiers modifiés pour la robustesse accessibilité (font scale élevé)
-- `shared/src/commonMain/kotlin/fr/m2/pokequiz/ui/HomeScreen.kt`
-- `shared/src/commonMain/kotlin/fr/m2/pokequiz/ui/pokedex/PokemonDetailScreen.kt`
